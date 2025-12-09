@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动物外产科手术器械清单记录表</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .header-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+        }
+        
+        .header-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-item label {
+            font-weight: bold;
+            margin-right: 10px;
+            color: #555;
+        }
+        
+        .header-item input {
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            width: 150px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        
+        th {
+            background-color: #4CAF50;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        tr:hover {
+            background-color: #e8f5e8;
+        }
+        
+        td input {
+            width: 100%;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            text-align: center;
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .add-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .add-btn:hover {
+            background-color: #45a049;
+        }
+        
+        .print-btn {
+            background-color: #2196F3;
+            color: white;
+        }
+        
+        .print-btn:hover {
+            background-color: #0b7dda;
+        }
+        
+        .delete-btn {
+            background-color: #f44336;
+            color: white;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        
+        .delete-btn:hover {
+            background-color: #da190b;
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 0;
+            }
+            
+            .actions {
+                display: none;
+            }
+            
+            table {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>动物外科手术器械清单记录表</h1>
+        
+        <div class="header-info">
+            <div class="header-item">
+                <label for="surgery-name">手术名称：</label>
+                <input type="text" id="surgery-name" placeholder="请输入手术名称">
+            </div>
+            <div class="header-item">
+                <label for="animal-type">动物类型：</label>
+                <input type="text" id="animal-type" placeholder="如：犬/猫/马">
+            </div>
+            <div class="header-item">
+                <label for="surgery-date">手术日期：</label>
+                <input type="date" id="surgery-date">
+            </div>
+            <div class="header-item">
+                <label for="recorder">记录人：</label>
+                <input type="text" id="recorder" placeholder="请输入记录人姓名">
+            </div>
+        </div>
+        
+        <table id="instrument-table">
+            <thead>
+                <tr>
+                    <th>序号</th>
+                    <th>器械名称</th>
+                    <th>型号规格</th>
+                    <th>数量</th>
+                    <th>消毒状态</th>
+                    <th>使用情况</th>
+                    <th>备注</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td><input type="text" placeholder="如：手术刀"></td>
+                    <td><input type="text" placeholder="如：10号刀片"></td>
+                    <td><input type="number" placeholder="0"></td>
+                    <td>
+                        <select>
+                            <option value="">请选择</option>
+                            <option value="已消毒">已消毒</option>
+                            <option value="未消毒">未消毒</option>
+                            <option value="消毒中">消毒中</option>
+                        </select>
+                    </td>
+                    <td>
+                        <select>
+                            <option value="">请选择</option>
+                            <option value="已使用">已使用</option>
+                            <option value="未使用">未使用</option>
+                            <option value="损坏">损坏</option>
+                        </select>
+                    </td>
+                    <td><input type="text" placeholder="备注信息"></td>
+                    <td><button class="delete-btn" onclick="deleteRow(this)">删除</button></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="actions">
+            <button class="add-btn" onclick="addRow()">添加器械</button>
+            <button class="print-btn" onclick="window.print()">打印清单</button>
+        </div>
+    </div>
+    
+    <script>
+        // 添加新行
+        function addRow() {
+            const table = document.getElementById('instrument-table').getElementsByTagName('tbody')[0];
+            const newRow = table.insertRow();
+            
+            // 获取当前行数作为序号
+            const rowCount = table.rows.length;
+            
+            // 创建单元格
+            const cells = [
+                rowCount, // 序号
+                '<input type="text" placeholder="如：手术刀">', // 器械名称
+                '<input type="text" placeholder="如：10号刀片">', // 型号规格
+                '<input type="number" placeholder="0">', // 数量
+                '<select><option value="">请选择</option><option value="已消毒">已消毒</option><option value="未消毒">未消毒</option><option value="消毒中">消毒中</option></select>', // 消毒状态
+                '<select><option value="">请选择</option><option value="已使用">已使用</option><option value="未使用">未使用</option><option value="损坏">损坏</option></select>', // 使用情况
+                '<input type="text" placeholder="备注信息">', // 备注
+                '<button class="delete-btn" onclick="deleteRow(this)">删除</button>' // 操作
+            ];
+            
+            // 填充单元格内容
+            cells.forEach((cellContent, index) => {
+                const cell = newRow.insertCell(index);
+                if (index === 0) {
+                    cell.textContent = cellContent;
+                } else {
+                    cell.innerHTML = cellContent;
+                }
+            });
+        }
+        
+        // 删除行
+        function deleteRow(btn) {
+            const row = btn.parentNode.parentNode;
+            const table = row.parentNode.parentNode;
+            const tbody = table.getElementsByTagName('tbody')[0];
+            
+            // 至少保留一行
+            if (tbody.rows.length > 1) {
+                row.parentNode.removeChild(row);
+                
+                // 更新序号
+                updateSerialNumbers();
+            } else {
+                alert('至少需要保留一行记录');
+            }
+        }
+        
+        // 更新序号
+        function updateSerialNumbers() {
+            const table = document.getElementById('instrument-table').getElementsByTagName('tbody')[0];
+            for (let i = 0; i < table.rows.length; i++) {
+                table.rows[i].cells[0].textContent = i + 1;
+            }
+        }
+        
+        // 初始化日期为当前日期
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('surgery-date').value = today;
+        });
+    </script>
+</body>
+</html>
